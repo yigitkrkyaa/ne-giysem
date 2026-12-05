@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@utility card {
+  @apply rounded-3xl bg-white/85 text-slate-900 shadow-lg ring-1 ring-black/5 backdrop-blur-md dark:bg-slate-900/80 dark:text-slate-100 dark:ring-white/10;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-sky-700 text-white hover:bg-sky-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400;
+}
+
+@utility btn-ghost {
+  @apply btn bg-white/80 text-slate-900 ring-1 ring-black/10 hover:bg-white dark:bg-slate-800/80 dark:text-slate-100 dark:ring-white/10 dark:hover:bg-slate-800;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility skeleton {
+  @apply relative overflow-hidden rounded-xl bg-slate-200/80 dark:bg-slate-700/60;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@utility capitalize-first {
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
